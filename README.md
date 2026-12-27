@@ -13,8 +13,8 @@ Proyek Akhir Pemrograman Web Lanjut, Teknik Informatika, Universitas Mataram.
 
 ## Link aplikasi
 
-- Front end: ..
-- API: ...
+- Front end: https://pwl26-proyek-akhir-plum.vercel.app
+- API: https://backend-production-d444f83b.up.railway.app/api
 
 ## Akun contoh
 
@@ -144,4 +144,65 @@ Foto barang contoh disimpan di [`frontend/public/asset`](frontend/public/asset),
 
 Sumber foto contoh: [ISI SUMBER FOTO, misalnya nama toko atau situs mereknya]
 
+## Pembagian tugas
+
+Setiap anggota memegang bagian back end dan front end. Kode awal disusun dengan bantuan AI, seperti dijelaskan di bagian [Deklarasi penggunaan AI](#deklarasi-penggunaan-ai). Tabel ini menunjukkan bagian yang menjadi tanggung jawab masing-masing anggota untuk dipelajari, diuji, diperbaiki, dan dijelaskan.
+
+|               | Fauzan Hari Ramdani                                                                      | Baiq Erwina Yolanda                                                                                       |
+| ------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Fokus**     | Barang, titipan, stok, dan kategori                                                      | Akun, keamanan, booking, dan pembayaran                                                                   |
+| **Endpoint**  | `/api/items`, `/api/categories`, `/api/users/me/items`, `/api/admin/items`               | `/api/auth`, `/api/bookings`, `/api/admin/bookings`, `/api/admin/users`                                   |
+| **Back end**  | `item.service.js`, `jadwal.service.js`, `category.service.js`, `uploadFoto.js`           | `booking.service.js`, `auth.service.js`, `user.service.js`, `auth.js`, `batasLogin.js`                    |
+| **Halaman**   | Katalog, Detail Barang, Titip Barang, Barang Saya, Kelola Barang, Tambah dan Ubah Barang | Masuk dan Daftar, Keranjang, Booking Saya, Kelola Booking, Kategori dan Pengguna, Halaman Tidak Ditemukan |
+| **Pengujian** | `barang.test.js`, `tanggal.test.js`                                                      | `booking.test.js`, `keamanan.test.js`, `sewa.spec.js`                                                     |
+
+Bagian yang dipegang bersama: rancangan database, gaya tampilan, rilis ke Railway dan Vercel, serta pengukuran kualitas.
+
+## Hasil audit
+
+Halaman yang diukur adalah katalog pada web yang sudah dirilis, tanggal 27 Desember 2026.
+
+### Web Vitals
+
+| Ukuran | Sebelum | Sesudah            | Batas baik      | Alat                        |
+| ------ | ------- | ------------------ | --------------- | --------------------------- |
+| LCP    | 0,9 s   | 0,9 s              | maksimal 2,5 s  | PageSpeed Insights, mode HP |
+| CLS    | 0,142   | **0,08**           | maksimal 0,1    | PageSpeed Insights, mode HP |
+| INP    | 32 ms   | belum diukur ulang | maksimal 200 ms | Chrome DevTools, di laptop  |
+
+Nilai Performance naik dari 95 menjadi 99.
+
+**Temuan:** CLS melewati batas baik karena huruf judul terlambat dimuat. Browser menampilkan huruf cadangan lebih dulu, lalu isi halaman bergeser saat huruf aslinya datang.
+
+**Perbaikan:** dua huruf yang dipakai di bagian atas halaman dimuat lebih awal dengan `<link rel="preload">` di `frontend/index.html`.
+
+| Sebelum                       | Sesudah                       |
+| ----------------------------- | ----------------------------- |
+| ![Hasil sebelum](sebelum.png) | ![Hasil sesudah](sesudah.png) |
+
+### Aksesibilitas (WCAG 2.2)
+
+| Pemeriksaan                                       | Hasil                                                                  |
+| ------------------------------------------------- | ---------------------------------------------------------------------- |
+| Lighthouse, halaman katalog                       | 100 sebelum dan sesudah perbaikan                                      |
+| axe-core, halaman katalog dan detail barang       | Tidak ada temuan                                                       |
+| axe-core, halaman masuk, daftar, keranjang kosong | Belum punya judul utama (`h1`). Termasuk saran, bukan pelanggaran WCAG |
+
+Judul utama di tiga halaman itu belum diperbaiki. Pemeriksaan otomatis hanya menemukan sebagian masalah aksesibilitas, jadi hasil ini tidak menjamin seluruh kriteria WCAG 2.2 terpenuhi.
+
 ## Deklarasi penggunaan AI
+
+Kami memakai Claude dari Anthropic. Sebagian besar kode awal ditulis oleh AI berdasarkan ide, ketentuan, dan revisi dari kami.
+
+**Yang kami kerjakan dan putuskan:**
+
+- Menentukan ide Rentify, yaitu sewa dan titip alat hiking, beserta ketentuan awalnya.
+- Mengumpulkan foto barang contoh, menentukan referensi tampilan, dan memilih versi yang dipakai.
+- Merilis back end dan database ke Railway serta front end ke Vercel, termasuk mengisi variabel environment dan memasang Volume.
+- Mencoba login Admin dan upload foto di web yang sudah dirilis, serta mengukur LCP, CLS, dan INP.
+
+**Yang dibantu AI:**
+
+- Menulis kode back end, front end.
+- Membuat diagram, README, dan panduan belajar.
+- Memandu langkah rilis, mencari penyebab CLS, dan membantu perbaikannya.
