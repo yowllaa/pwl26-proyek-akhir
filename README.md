@@ -136,13 +136,13 @@ Arsitektur, ERD, daftar endpoint, use case, dan diagram alur ada di folder [`doc
 
 ## Gaya tampilan
 
-Tampilan versi 3 terinspirasi dari contoh situs portofolio desainer: [ISI NAMA DESAINER DAN LINK]. Warna dan huruf diatur di bagian atas `frontend/src/index.css`.
+Tampilan versi 3 terinspirasi dari contoh situs portofolio pinterest. Warna dan huruf diatur di bagian atas `frontend/src/index.css`.
 
 ## Foto barang
 
 Foto barang contoh disimpan di [`frontend/public/asset`](frontend/public/asset), jadi tampil tanpa internet. Foto yang di-upload pengguna disimpan di `backend/uploads`.
 
-Sumber foto contoh: [ISI SUMBER FOTO, misalnya nama toko atau situs mereknya]
+Sumber foto contoh: google
 
 ## Pembagian tugas
 
