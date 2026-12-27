@@ -1,0 +1,57 @@
+# Setiap push dan pull request diperiksa otomatis oleh GitHub.
+name: CI
+on: [push, pull_request]
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    env:
+      # Nilai khusus untuk pengujian, bukan kunci sungguhan.
+      DATABASE_URL: mysql://root:root@127.0.0.1:3306/rentify
+      JWT_SECRET: rahasia-khusus-ci
+      CORS_ORIGIN: http://localhost:5173
+      VITE_API_URL: http://localhost:3000/api
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: rentify
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '*/package-lock.json'
+
+      - name: Pasang dan siapkan back end
+        working-directory: backend
+        run: |
+          npm ci
+          npm run migrate
+          npm run seed
+
+      - name: Uji unit, aturan sewa, dan regresi keamanan
+        working-directory: backend
+        run: npm test
+
+      - name: Pasang dan build front end
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Uji end-to-end
+        run: |
+          (cd backend && npm start &)
+          cd frontend
+          npx playwright install --with-deps chromium
+          npm run test:e2e

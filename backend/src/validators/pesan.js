@@ -1,0 +1,21 @@
+// Pesan Joi dalam bahasa Indonesia, dipakai semua validator.
+export const pesan = {
+    'any.required': '{#label} wajib diisi',
+    'any.only': '{#label} tidak sesuai pilihan yang tersedia',
+    'string.base': '{#label} harus berupa teks',
+    'string.empty': '{#label} wajib diisi',
+    'string.min': '{#label} minimal {#limit} karakter',
+    'string.max': '{#label} maksimal {#limit} karakter',
+    'string.email': '{#label} tidak valid',
+    'string.pattern.base': '{#label} tidak valid',
+    'number.base': '{#label} harus berupa angka',
+    'number.integer': '{#label} harus angka bulat',
+    'number.min': '{#label} minimal {#limit}',
+    'number.max': '{#label} maksimal {#limit}',
+    'boolean.base': '{#label} harus dipilih',
+    'array.base': '{#label} tidak valid',
+    'array.min': '{#label} minimal {#limit}',
+    'array.max': '{#label} maksimal {#limit}',
+    'array.unique': '{#label} tidak boleh kembar',
+    'object.unknown': '{#label} tidak dikenal',
+};

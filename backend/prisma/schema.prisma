@@ -1,0 +1,122 @@
+// Rancangan 6 tabel Rentify. Sama dengan ERD di folder docs.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum ItemStatus {
+  PENDING // diajukan, menunggu Admin
+  APPROVED // disetujui, barang belum diantar
+  REJECTED // ditolak, boleh diperbaiki
+  AVAILABLE // sudah diterima dan bisa disewa
+  MAINTENANCE // semua unitnya sedang dirawat
+  INACTIVE // ditarik oleh pemilik
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String    @db.VarChar(100)
+  email     String    @unique @db.VarChar(100)
+  password  String    @db.VarChar(100) // hasil hash bcrypt, bukan password asli
+  phone     String?   @db.VarChar(20)
+  role      Role      @default(USER)
+  createdAt DateTime  @default(now())
+  items     Item[]
+  bookings  Booking[]
+
+  @@map("users")
+}
+
+model Category {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique @db.VarChar(50)
+  description String? @db.VarChar(200)
+  items       Item[]
+
+  @@map("categories")
+}
+
+model Item {
+  id               Int           @id @default(autoincrement())
+  ownerId          Int
+  categoryId       Int
+  name             String        @db.VarChar(100)
+  description      String        @db.Text
+  condition        String        @db.VarChar(100)
+  pricePerDay      Decimal       @db.Decimal(10, 2)
+  stock            Int           @default(1) // jumlah semua unit
+  maintenanceStock Int           @default(0) // unit yang sedang dirawat
+  imageUrl         String        @db.VarChar(500)
+  status           ItemStatus    @default(PENDING)
+  adminNotes       String?       @db.Text
+  receivedAt       DateTime?
+  createdAt        DateTime      @default(now())
+  owner            User          @relation(fields: [ownerId], references: [id])
+  category         Category      @relation(fields: [categoryId], references: [id])
+  bookingItems     BookingItem[]
+
+  @@map("items")
+}
+
+model Booking {
+  id           Int           @id @default(autoincrement())
+  userId       Int
+  startDate    DateTime      @db.Date
+  endDate      DateTime      @db.Date
+  durationDays Int
+  totalAmount  Decimal       @db.Decimal(15, 2)
+  status       BookingStatus @default(PENDING_PAYMENT)
+  pickedUpAt   DateTime?
+  returnedAt   DateTime?
+  createdAt    DateTime      @default(now())
+  user         User          @relation(fields: [userId], references: [id])
+  bookingItems BookingItem[]
+  payment      Payment?
+
+  @@map("bookings")
+}
+
+// Tabel penghubung: satu booking memuat banyak barang,
+// dan satu barang bisa muncul di banyak booking.
+model BookingItem {
+  id              Int     @id @default(autoincrement())
+  bookingId       Int
+  itemId          Int
+  quantity        Int     @default(1) // jumlah unit yang disewa
+  pricePerDay     Decimal @db.Decimal(10, 2) // harga saat dipesan
+  returnCondition String? @db.VarChar(200)
+  booking         Booking @relation(fields: [bookingId], references: [id])
+  item            Item    @relation(fields: [itemId], references: [id])
+
+  @@unique([bookingId, itemId])
+  @@map("booking_items")
+}
+
+model Payment {
+  id        Int      @id @default(autoincrement())
+  bookingId Int      @unique // satu booking hanya bisa dibayar sekali
+  amount    Decimal  @db.Decimal(15, 2)
+  method    String   @db.VarChar(30)
+  paidAt    DateTime @default(now())
+  booking   Booking  @relation(fields: [bookingId], references: [id])
+
+  @@map("payments")
+}
