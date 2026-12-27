@@ -6,23 +6,23 @@ Proyek Akhir Pemrograman Web Lanjut, Teknik Informatika, Universitas Mataram.
 
 ## Anggota
 
-| Nama | NIM |
-|---|---|
-| Qomari Auliyah | F1D02410086 |
-| [ISI NAMA ANGGOTA 2] | [ISI NIM] |
+| Nama                | NIM         |
+| ------------------- | ----------- |
+| Fauzan Hari Ramdani | F1D02410047 |
+| Baiq Erwina Yolanda | F1D02410039 |
 
 ## Link aplikasi
 
-- Front end: [ISI SETELAH DIRILIS]
-- API: [ISI SETELAH DIRILIS]
+- Front end: ..
+- API: ...
 
 ## Akun contoh
 
-| Role | Email | Password |
-|---|---|---|
+| Role  | Email              | Password |
+| ----- | ------------------ | -------- |
 | Admin | admin@rentify.test | admin123 |
-| User | budi@rentify.test | user1234 |
-| User | sari@rentify.test | user1234 |
+| User  | budi@rentify.test  | user1234 |
+| User  | sari@rentify.test  | user1234 |
 
 ## Fitur utama
 
@@ -33,12 +33,12 @@ Proyek Akhir Pemrograman Web Lanjut, Teknik Informatika, Universitas Mataram.
 
 ## Teknologi
 
-| Bagian | Teknologi |
-|---|---|
-| Front end | React, React Router, Vite, CSS biasa |
-| Back end | Node.js, Express, Prisma 7, Joi, Multer, bcrypt, JWT |
-| Database | MySQL |
-| Pengujian | Vitest, Supertest, Playwright, GitHub Actions |
+| Bagian    | Teknologi                                            |
+| --------- | ---------------------------------------------------- |
+| Front end | React, React Router, Vite, CSS biasa                 |
+| Back end  | Node.js, Express, Prisma 7, Joi, Multer, bcrypt, JWT |
+| Database  | MySQL                                                |
+| Pengujian | Vitest, Supertest, Playwright, GitHub Actions        |
 
 ## Menjalankan di komputer sendiri
 
@@ -85,10 +85,10 @@ Jangan menjalankan `npm audit fix --force` di folder `backend`, karena perintah 
 
 ## Menjalankan pengujian
 
-| Perintah | Dijalankan di | Yang diuji |
-|---|---|---|
-| `npm test` | `backend` | Hitungan tanggal dan stok, aturan sewa, upload foto, pengelolaan barang, dan regresi keamanan |
-| `npx playwright install chromium` lalu `npm run test:e2e` | `frontend` | Alur daftar akun sampai bayar. Back end harus menyala |
+| Perintah                                                  | Dijalankan di | Yang diuji                                                                                    |
+| --------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------- |
+| `npm test`                                                | `backend`     | Hitungan tanggal dan stok, aturan sewa, upload foto, pengelolaan barang, dan regresi keamanan |
+| `npx playwright install chromium` lalu `npm run test:e2e` | `frontend`    | Alur daftar akun sampai bayar. Back end harus menyala                                         |
 
 ## Rilis ke Railway
 
@@ -144,19 +144,4 @@ Foto barang contoh disimpan di [`frontend/public/asset`](frontend/public/asset),
 
 Sumber foto contoh: [ISI SUMBER FOTO, misalnya nama toko atau situs mereknya]
 
-## Pembagian tugas
-
-| Anggota | Halaman | Back end |
-|---|---|---|
-| Qomari Auliyah | [SESUAIKAN] Login dan daftar, Titip Barang, Barang Saya, Kelola Barang, Tambah dan Ubah Barang, Kategori dan Pengguna | auth, category, user, item |
-| [ISI NAMA ANGGOTA 2] | [SESUAIKAN] Katalog, Detail Barang, Keranjang, Booking Saya, Kelola Booking | katalog, booking, pembayaran |
-
 ## Deklarasi penggunaan AI
-
-Kami memakai Claude (Anthropic) untuk membantu proyek ini:
-
-- **Rancangan:** menyempurnakan ide awal, membuat ERD, dan membuat diagram lain.
-- **Kode:** membuat versi awal back end, front end, ikon, data contoh, dan pengujian.
-- **Dokumen:** menyusun README ini.
-
-Cara kami memeriksa hasilnya: [TULIS SENDIRI DENGAN JUJUR, misalnya bagian yang kalian baca, coba, dan ubah]
